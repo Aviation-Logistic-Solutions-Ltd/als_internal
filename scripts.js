@@ -1,27 +1,17 @@
-
-function toggleMenu() {
-    const menu = document.getElementById('mobile-menu');
-    menu.classList.toggle('open');
+function greetingFor(hour) {
+    if (hour < 12) return 'Good morning';
+    if (hour < 17) return 'Good afternoon';
+    return 'Good evening';
 }
 
-function updateTime() {
+function updateDashboard() {
     const now = new Date();
-    const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' };
-    document.getElementById('time').textContent = now.toLocaleString('en-US', options);
-  }
+    document.getElementById('greeting').textContent = greetingFor(now.getHours());
+    document.getElementById('time').textContent = now.toLocaleString('en-IE', {
+        weekday: 'long', day: 'numeric', month: 'long', year: 'numeric',
+        hour: '2-digit', minute: '2-digit'
+    });
+}
 
-  // Update time every second
-  setInterval(updateTime, 1000);
-
-  // Initialize time on page load
-  updateTime();
-
-  const toggleDarkMode = () => {
-    document.body.classList.toggle('dark-mode');
-    const icon = document.getElementById('dark-mode-icon');
-    icon.textContent = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
-};
-
-document.getElementById('dark-mode-icon').addEventListener('click', toggleDarkMode);
-
-  
+updateDashboard();
+setInterval(updateDashboard, 30000);
