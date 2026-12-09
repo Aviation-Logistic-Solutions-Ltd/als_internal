@@ -15,3 +15,5 @@ function updateDashboard() {
 
 updateDashboard();
 setInterval(updateDashboard, 30000);
+
+document.getElementById('year').textContent = new Date().getFullYear();
